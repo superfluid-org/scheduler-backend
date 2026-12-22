@@ -130,7 +130,8 @@ class Exporter {
             if (hasAutowrapManager) {
                 const autowrapSubgraphUrl = network.subgraphAutoWrap?.hostedEndpoint || 
                     `https://subgraph-endpoints.superfluid.dev/${network.name}/auto-wrap?app=scheduler-exporter-s73gi3`;
-                const rpcUrl = `https://${network.name}.rpc.x.superfluid.dev?app=scheduler-exporter-s73gi3`;
+                const rpcTemplate = process.env.RPC_URL_TEMPLATE || 'http://{network}.rpc.p.superfluid.dev?app=scheduler-exporter-s73gi3';
+                const rpcUrl = rpcTemplate.replace('{network}', network.name);
                 console.log(`- ${network.name}: Adding AutowrapProcessor - ${autowrapSubgraphUrl}`);
                 this.processors.push(new AutowrapProcessor(autowrapSubgraphUrl, network.name, rpcUrl));
             }
@@ -138,7 +139,8 @@ class Exporter {
             if (contracts.flowScheduler) {
                 const flowSubgraphUrl = network.subgraphFlowScheduler?.hostedEndpoint || 
                     `https://subgraph-endpoints.superfluid.dev/${network.name}/flow-scheduler?app=scheduler-exporter-s73gi3`;
-                const rpcUrl = `https://${network.name}.rpc.x.superfluid.dev?app=scheduler-exporter-s73gi3`;
+                const rpcTemplate = process.env.RPC_URL_TEMPLATE || 'http://{network}.rpc.p.superfluid.dev?app=scheduler-exporter-s73gi3';
+                const rpcUrl = rpcTemplate.replace('{network}', network.name);
                 console.log(`- ${network.name}: Adding FlowScheduleProcessor - ${flowSubgraphUrl}`);
                 this.processors.push(new FlowScheduleProcessor(flowSubgraphUrl, network.name, rpcUrl));
             }
